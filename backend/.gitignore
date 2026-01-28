@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.log
+test-output.pdf
+*.pdf
+full_database.xml
+*.db

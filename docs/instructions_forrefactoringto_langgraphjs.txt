@@ -1,0 +1,403 @@
+Below is the complete list of **everything an agent needs**, **everything you need to change**, and **all LangGraph concepts / code patterns** that you must use.
+
+---
+
+# ✔ 1. Core Concepts You MUST Use From LangGraph.js
+
+These aren't optional. Your system won't work without them.
+
+### **1. StateGraph**
+
+This is the backbone. Your entire workflow becomes a graph.
+
+```js
+import { StateGraph } from "@langchain/langgraph";
+```
+
+### **2. State Schema (Typed or Untyped)**
+
+All nodes read/write this shared state.
+
+```js
+const state = {
+  query: null,
+  analysis: {},
+  perplexityResult: null,
+  drugbankResult: null,
+  pubchemResult: null,
+  aggregated: null,
+  pdf: null,
+  metadata: {}
+};
+```
+
+### **3. Nodes (your agents become these)**
+
+Nodes take `(state)` and return `{ updates }`.
+
+```js
+async function perplexityNode(state) {
+  const response = await callPerplexity(state.query);
+  return { perplexityResult: response };
+}
+```
+
+### **4. Conditional Edges**
+
+Equivalent to your "Master Agent" deciding which agents run.
+
+```js
+graph.addConditionalEdges(
+  "query-analysis",
+  (state) => {
+    return {
+      runDrugbank: state.analysis.needsDrugbank,
+      runPubchem: state.analysis.needsPubchem
+    };
+  },
+  {
+    runDrugbank: "drugbank",
+    runPubchem: "pubchem"
+  }
+);
+```
+
+### **5. Parallel Execution**
+
+LangGraph automatically runs sibling nodes in parallel if graph structure allows it.
+
+No more `Promise.all()` hacks.
+
+### **6. END Node**
+
+Graph must terminate cleanly.
+
+```js
+import { END } from "@langchain/langgraph";
+```
+
+---
+
+# ✔ 2. Full Checklist: What Each Agent Must Be Refactored Into
+
+For every agent you currently have:
+
+| Old (Your JS System)                     | New (LangGraph.js System)                                      |
+| ---------------------------------------- | -------------------------------------------------------------- |
+| `class PerplexityAgent` with `execute()` | A node function returning updated state                        |
+| Uses internal instance variables         | No instance variables, all state comes from shared state graph |
+| Master agent coordinates                 | Graph edges determine routing                                  |
+| Direct Promise handling                  | Graph handles sequencing + parallelism                         |
+| Manual error handling                    | LangGraph retry decorators                                     |
+
+### Every agent must be converted to:
+
+### **1. Node Function**
+
+Synchronous or async, must return plain object partial state.
+
+```js
+async function pubchemNode(state) {
+  const data = await fetchPubchem(state.query);
+  return { pubchemResult: data };
+}
+```
+
+### **2. Registered Node**
+
+```js
+graph.addNode("pubchem", pubchemNode);
+```
+
+### **3. Input comes from state, not class**
+
+No `this.query`, only `state.query`.
+
+### **4. Output must match state keys**
+
+Return only what changes. LangGraph merges it.
+
+---
+
+# ✔ 3. What the “Master Agent” Must Become
+
+Your master agent dies. You replace it with:
+
+### **The Orchestrator Graph**
+
+This is literally your new master.
+
+### It includes:
+
+1. **Start node**
+2. **Query analysis node**
+3. **Conditional routing rules**
+4. **Parallel branches for Perplexity / Drugbank / PubChem**
+5. **Aggregator node**
+6. **PDF generator node**
+7. **END termination**
+
+### Sample structure:
+
+```js
+const graph = new StateGraph({ state });
+
+graph
+  .addNode("start", startNode)
+  .addNode("query-analysis", queryAnalysisNode)
+  .addNode("perplexity", perplexityNode)
+  .addNode("drugbank", drugbankNode)
+  .addNode("pubchem", pubchemNode)
+  .addNode("aggregate", aggregateNode)
+  .addNode("pdf", pdfNode)
+  .addEdge("start", "query-analysis")
+  .addConditionalEdges("query-analysis", routingFn, routingEdges)
+  .addEdge(["perplexity", "drugbank", "pubchem"], "aggregate")
+  .addEdge("aggregate", "pdf")
+  .addEdge("pdf", END);
+```
+
+### After compiling:
+
+```js
+const compiledGraph = graph.compile();
+
+const finalOutput = await compiledGraph.invoke({ query: "..." });
+```
+
+---
+
+# ✔ 4. Required LangGraph.js Code Patterns You WILL Use
+
+### **Node Registration**
+
+```js
+graph.addNode("perplexity", perplexityNode);
+```
+
+### **Sequential Edges**
+
+```js
+graph.addEdge("A", "B");
+```
+
+### **Multiple Inputs to a Node**
+
+```js
+graph.addEdge(["drugbank", "pubchem"], "aggregate");
+```
+
+### **Conditional Routing**
+
+```js
+graph.addConditionalEdges("analysis", checkFn, edgeMap);
+```
+
+### **Retry Logic for Agents**
+
+This is huge for APIs like Perplexity or DrugBank.
+
+```js
+import { withRetry } from "@langchain/langgraph";
+
+const perplexityNode = withRetry(async (state) => {
+  return { perplexityResult: await callPerplexity(state.query) };
+});
+```
+
+### **Observation / debugging**
+
+```js
+compiledGraph.streamEvents(state);
+```
+
+---
+
+# ✔ 5. Additional Developer Artifacts You Must Write During Refactor
+
+### **1. State Schema Documentation**
+
+Every key in state must be defined.
+
+### **2. Node Contracts**
+
+Document what each node:
+
+* expects in state
+* produces back into state
+
+### **3. Graph Diagram (mermaid recommended)**
+
+Like:
+
+```
+start --> queryAnalysis --> perplexity
+                          --> drugbank
+                          --> pubchem
+perplexity --> aggregate
+drugbank --> aggregate
+pubchem --> aggregate
+aggregate --> pdf --> END
+```
+
+### **4. Fallback Logic**
+
+If DrugBank is down, only return Perplexity + PubChem.
+
+### **5. Test Cases per Node**
+
+Mock HTTP calls.
+
+---
+
+# ✔ 6. Things You Must Read From LangGraph Docs
+
+These sections are important:
+
+### **StateGraph Basics**
+
+How state merges and flows.
+
+### **Nodes and Edges**
+
+Exactly how to construct your workflow.
+
+### **Conditional Edges**
+
+Equivalent of your master agent if/else logic.
+
+### **Parallel Branches**
+
+How shared state synchronizes after parallel agent execution.
+
+### **Retry / Error boundaries**
+
+For unstable APIs.
+
+### **Streaming events**
+
+Useful for debugging multi-agent flows.
+
+### **Memory and Persistence**
+
+Optional but useful if you ever want long-running agents.
+
+---
+
+# ✔ 7. Good Practices for Multi-Agent Systems in LangGraph
+
+### **1. Keep nodes pure**
+
+No hidden state.
+No “this”.
+No globals.
+
+### **2. Keep node responsibilities small**
+
+One node = one job = one state update.
+
+### **3. Never mutate state directly**
+
+Always return new partial state.
+
+### **4. Build clear routing**
+
+Use conditional edges, not branching inside node functions.
+
+### **5. Graph over imperative**
+
+Let edges determine flow, not if/else inside agents.
+
+### **6. Avoid nesting async calls inside other async nodes**
+
+Keep them shallow.
+
+### **7. Test node by node**
+
+No big bang debugging later.
+
+---
+
+# ✔ 8. What Your Agents Will Look Like After Refactor (Example)
+
+### **Perplexity Node**
+
+```js
+async function perplexityNode(state) {
+  const resp = await axios.post(PERPLEXITY_URL, { query: state.query });
+  return { perplexityResult: resp.data };
+}
+```
+
+### **Aggregator**
+
+```js
+function aggregateNode(state) {
+  return {
+    aggregated: {
+      perplexity: state.perplexityResult,
+      drugbank: state.drugbankResult,
+      pubchem: state.pubchemResult
+    }
+  };
+}
+```
+
+### **PDF Node**
+
+```js
+async function pdfNode(state) {
+  const buffer = await generatePdf(state.aggregated);
+  return { pdf: buffer };
+}
+```
+
+---
+
+# ✔ 9. Full List of Everything Needed for the Refactor (Ultimate Checklist)
+
+### **Technical Requirements**
+
+* @langchain/langgraph
+* @langchain/core
+* axios
+* node 18+
+
+### **New Architecture Requirements**
+
+* State schema defined
+* All agents converted to node functions
+* Nodes registered in graph
+* Edges and conditional edges defined
+* Create compiled graph runner
+
+### **Refactoring Tasks**
+
+* Remove master agent class
+* Remove local state inside agents
+* Replace execute() calls with graph.invoke()
+* Replace Promise.all with natural parallelism
+* Add retry wrappers
+* Write integration tests
+
+### **Documentation to be written**
+
+* Graph structure
+* Node inputs/outputs
+* State transitions
+
+### **Optional Enhancements**
+
+* Add memory (like conversation buffer)
+* Add rate-limit protection
+* Add fallback nodes
+* Add human-in-the-loop gates if needed
+
+---
+
+# ✔ Final Take
+
+Your plan is solid.
+But don’t underestimate this: **LangGraph.js will fundamentally change how your agents work.**
+Your system becomes more structured, predictable, scalable, and less brittle, but you must commit to the graph-first model.
+

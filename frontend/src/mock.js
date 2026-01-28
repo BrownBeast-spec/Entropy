@@ -3,32 +3,32 @@
 export const aiAgents = [
   {
     id: 1,
-    title: "Cold Email Template Expert",
-    description: "Helped many people before to create cold email templates for various purposes.",
+    title: "India Respiratory Market",
+    description: "IQVIA chronic respiratory market share (2020–2025) with HHI metrics.",
     icon: "mail",
     iconColor: "#FEF3C7",
     iconForeground: "#F59E0B"
   },
   {
     id: 2,
-    title: "YouTube Content Writer",
-    description: "Helped many people before to create cold email templates for various purposes.",
+    title: "IPF Competitive Landscape",
+    description: "India IPF market: branded vs. generic drug penetration analysis.",
     icon: "youtube",
     iconColor: "#FEE2E2",
     iconForeground: "#EF4444"
   },
   {
     id: 3,
-    title: "Pro Coder",
-    description: "Helped many people before to create cold email templates for various purposes.",
+    title: "Top 10 Firms - PAH & Bronchiectasis",
+    description: "Market leaders in PAH and bronchiectasis therapies, India 2025.",
     icon: "code",
     iconColor: "#E9D5FF",
     iconForeground: "#A855F7"
   },
   {
     id: 4,
-    title: "Blog Image Generator",
-    description: "Helped many people before to create cold email templates for various purposes.",
+    title: "Asia-Pacific HHI Analysis",
+    description: "MIDAS respiratory therapy segments with HHI < 0.2 in APAC.",
     icon: "image",
     iconColor: "#FED7AA",
     iconForeground: "#F97316"

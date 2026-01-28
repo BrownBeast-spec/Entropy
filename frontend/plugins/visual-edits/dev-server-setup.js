@@ -5,7 +5,7 @@ const path = require("path");
 const express = require("express");
 const { execSync } = require("child_process");
 
-// 🔍 Read Supervisor code-server password from conf.d
+// [SEARCH] Read Supervisor code-server password from conf.d
 function getCodeServerPassword() {
   try {
     const conf = fs.readFileSync(
@@ -56,12 +56,12 @@ function setupDevServer(config) {
       return false;
     };
 
-    // ✅ Health check (no auth)
+    // [OK] Health check (no auth)
     devServer.app.get("/ping", (req, res) => {
       res.json({ status: "ok", time: new Date().toISOString() });
     });
 
-    // ✅ Protected file editing endpoint with AST processing
+    // [OK] Protected file editing endpoint with AST processing
     devServer.app.post("/edit-file", (req, res) => {
       // Validate and set CORS headers
       const origin = req.get("Origin");

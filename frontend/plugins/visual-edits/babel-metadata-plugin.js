@@ -956,7 +956,7 @@ const babelMetadataPlugin = ({ types: t }) => {
           return;
         }
 
-        // ✅ Normal case: wrap with display: contents and preserve an existing key
+        // [OK] Normal case: wrap with display: contents and preserve an existing key
         processedNodes.add(jsxPath.node);
 
         const keyAttr = openingElement.attributes?.find(

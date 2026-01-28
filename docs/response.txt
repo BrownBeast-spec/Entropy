@@ -1,0 +1,297 @@
+# Entropy: AI-Powered Drug Repurposing Research Platform
+
+## Project Summary (100 Words)
+
+We're building an intelligent drug repurposing research platform that accelerates pharmaceutical innovation discovery. The system uses a sophisticated multi-agent AI architecture where specialized worker agents (web research, chemical databases, molecular structures, clinical trials) collaborate to analyze drug repurposing opportunities. When users query about molecules like "metformin repurposing," the master agent deploys multiple specialized agents in parallel - gathering market data from IQVIA, patent landscapes from USPTO, chemical structures from PubChem, drug profiles from DrugBank, and clinical trial data from regulatory databases. This reduces typical 2-3 month research cycles to minutes, enabling pharmaceutical companies to identify viable product concepts faster and strengthen their innovation pipeline.
+
+---
+
+## PPT Slide Content
+
+### Slide 1: Problem Statement and Why
+
+**The Challenge in Pharmaceutical Innovation:**
+
+Today's generic pharmaceutical companies face extreme margin pressure as patents expire and markets become commoditized. To survive, they must develop "value-added" innovative products by repurposing approved molecules for new indications, alternative dosage forms, or different patient populations.
+
+**Current Pain Points:**
+- Literature reviews take 2-3 months with multiple iterations
+- Manual research across fragmented databases (IQVIA, USPTO, FDA, clinical trials)
+- Sequential analysis workflow creates bottlenecks
+- Limited ability to cross-reference market data, patents, clinical evidence simultaneously
+- High risk of missing viable opportunities due to information silos
+
+**Market Context:**
+- Generic drug market experiencing 5-10% annual price erosion
+- Patent cliff accelerating with $200B+ in branded drug revenue at risk (2024-2028)
+- Regulatory incentives for 505(b)(2) pathway creating opportunities
+- Unmet medical needs in rare diseases and underserved populations growing
+
+**Why This Matters:**
+Companies need systematic, AI-driven intelligence to identify differentiated opportunities that deliver clinical and commercial value while navigating complex regulatory, competitive, and IP landscapes.
+
+---
+
+### Slide 2: Our Approach to Solving the Problem
+
+**Output Form Factor:** Web-based Multi-Agent Research Platform with Interactive Dashboard
+
+**Key User Groups:**
+- Pharmaceutical R&D Teams
+- Business Development Professionals  
+- Regulatory Affairs Scientists
+- Market Access Strategists
+
+**User Journey:**
+1. **Query Input**: Natural language research prompts (e.g., "Analyze repurposing opportunities for metformin")
+2. **Intelligent Analysis**: Master agent analyzes query complexity and activates relevant specialist agents
+3. **Parallel Research**: Multiple agents execute simultaneously across different data domains
+4. **Synthesis**: AI aggregates findings into structured, actionable reports
+5. **Export**: Generate comprehensive PDF reports for stakeholder review
+
+**Core Innovation:**
+Transform sequential research workflow into parallel, intelligent orchestration where specialized AI agents handle distinct research domains simultaneously, reducing time from months to minutes.
+
+---
+
+### Slide 3: Planned Solution Design
+
+**Architecture Overview:**
+
+```
+Master Agent (Orchestrator)
+├── Query Analysis & Agent Selection  
+├── Parallel Execution Management
+└── Result Synthesis & Report Generation
+    │
+    ├── Perplexity Agent (Web Research & Market Intelligence)
+    ├── DrugBank Agent (Drug Database & Safety Profiles)  
+    ├── PubChem Agent (Chemical Structures & Properties)
+    ├── Clinical Trials Agent (Pipeline & Regulatory Data)
+    ├── Patent Agent (IP Landscape & Freedom-to-Operate)
+    └── PDF Generator (Structured Report Creation)
+```
+
+**Key Technology Components:**
+
+**Backend Infrastructure:**
+- Node.js with Express for API orchestration
+- SQLite for local DrugBank caching (1,091+ drug profiles)
+- Multi-agent coordination using Promise.all() for parallelization
+- RESTful API endpoints for frontend integration
+
+**AI/ML Layer:**
+- Perplexity AI for web research and synthesis
+- Natural language query processing and classification
+- Intelligent agent selection based on query complexity
+- Cross-referencing algorithms for data validation
+
+**Data Integration:**
+- **Primary Sources**: DrugBank, PubChem, ClinicalTrials.gov, Perplexity web research
+- **Planned Integration**: IQVIA (market data), USPTO (patents), FDA databases, RxNorm/RxNav APIs
+- **Real-time APIs**: Live clinical trial updates, patent status monitoring
+
+**Frontend:**
+- React-based dashboard with real-time progress tracking
+- Interactive agent status visualization
+- PDF report generation and download capabilities
+
+---
+
+### Slide 4: Potential Benefits and ROI
+
+**Strategic Benefits:**
+
+**Time Compression:**
+- Research timeline: 2-3 months → 5-10 minutes (99.5% time reduction)
+- Parallel vs. sequential execution: 60-70% faster processing
+- Multiple opportunity evaluation: 10x throughput increase
+
+**Quality Enhancement:**
+- Comprehensive cross-referencing across 6+ data sources
+- Reduced human error through automated validation
+- Standardized analysis framework ensuring consistency
+- Real-time data access vs. static reports
+
+**Decision Support:**
+- Quantitative scoring matrices for opportunity prioritization
+- Risk assessment across regulatory, commercial, and scientific dimensions
+- Go/No-Go recommendations with supporting evidence
+- Actionable development roadmaps with milestone tracking
+
+**Financial Impact Projections:**
+
+**Cost Savings:**
+- Research labor reduction: $500K-$1M per opportunity assessment
+- Faster time-to-decision: 3-6 month acceleration in development timelines
+- Resource optimization: 75% reduction in manual research FTEs
+
+**Revenue Opportunities:**
+- Pipeline enhancement: 3-5x increase in evaluated opportunities annually
+- Success rate improvement: 20-30% better opportunity selection through comprehensive analysis
+- Market entry acceleration: 6-12 month faster launch timelines
+
+**ROI Metrics:**
+- **Conservative Estimate**: 300-500% ROI within 24 months
+- **Key Success Metrics**: Research cycle time, opportunity conversion rate, development cost per successful product
+- **Potential Return**: Single successful 505(b)(2) product can generate $50-200M+ in revenue
+
+**Competitive Advantage:**
+- First-mover advantage in AI-driven pharmaceutical intelligence
+- Scalable platform supporting multiple simultaneous research streams
+- Continuous learning system improving recommendation accuracy over time
+
+---
+
+## System Flow (Mermaid Diagram)
+
+```mermaid
+graph TB
+    A[User Query Input] --> B[Master Agent]
+    B --> C[Query Analysis & Classification]
+    C --> D[Agent Selection Logic]
+    
+    D --> E[Parallel Agent Dispatch]
+    
+    E --> F[Perplexity Agent]
+    E --> G[DrugBank Agent]
+    E --> H[PubChem Agent]
+    E --> I[Clinical Trials Agent]
+    E --> J[Patent Agent]
+    E --> K[IQVIA Agent]
+    
+    F --> F1[Web Research]
+    F --> F2[Market Intelligence]
+    F --> F3[Literature Synthesis]
+    
+    G --> G1[Drug Profile Search]
+    G --> G2[Safety Data Retrieval]
+    G --> G3[Mechanism Analysis]
+    
+    H --> H1[Molecular Structure]
+    H --> H2[Chemical Properties]
+    H --> H3[Structure Images]
+    
+    I --> I1[Active Trials]
+    I --> I2[Phase Distribution]
+    I --> I3[Sponsor Analysis]
+    
+    J --> J1[Patent Landscape]
+    J --> J2[FTO Analysis]
+    J --> J3[Expiry Timelines]
+    
+    K --> K1[Market Size Data]
+    K --> K2[Import/Export Stats]
+    K --> K3[Competitive Intelligence]
+    
+    F1 --> L[Result Aggregation]
+    F2 --> L
+    F3 --> L
+    G1 --> L
+    G2 --> L
+    G3 --> L
+    H1 --> L
+    H2 --> L
+    H3 --> L
+    I1 --> L
+    I2 --> L
+    I3 --> L
+    J1 --> L
+    J2 --> L
+    J3 --> L
+    K1 --> L
+    K2 --> L
+    K3 --> L
+    
+    L --> M[Data Validation & Cross-Referencing]
+    M --> N[Master Synthesis Engine]
+    N --> O[Structured Report Generation]
+    O --> P[PDF Export Agent]
+    P --> Q[Final Report Delivery]
+    
+    style B fill:#e1f5fe
+    style L fill:#f3e5f5
+    style Q fill:#e8f5e8
+```
+
+## User Flow (Mermaid Diagram)
+
+```mermaid
+graph LR
+    A[User Login] --> B[Dashboard Access]
+    B --> C[Query Input Interface]
+    
+    C --> D{Query Type Detection}
+    D --> D1[Drug Repurposing Analysis]
+    D --> D2[Market Opportunity Research]
+    D --> D3[Competitive Landscape Study]
+    D --> D4[Patent Freedom Assessment]
+    
+    D1 --> E[Query Processing]
+    D2 --> E
+    D3 --> E
+    D4 --> E
+    
+    E --> F[Real-time Progress Tracking]
+    F --> F1[Agent Status Monitor]
+    F --> F2[Data Collection Progress]
+    F --> F3[Processing Indicators]
+    
+    F --> G[Result Preview]
+    G --> G1[Key Findings Summary]
+    G --> G2[Data Source Citations]
+    G --> G3[Confidence Scores]
+    
+    G --> H{User Decision}
+    H --> H1[Generate Full Report] 
+    H --> H2[Refine Query]
+    H --> H3[Save for Later]
+    
+    H1 --> I[Comprehensive Report View]
+    I --> I1[Executive Summary]
+    I --> I2[Market Analysis]
+    I --> I3[Scientific Assessment]
+    I --> I4[Regulatory Pathway]
+    I --> I5[Risk Analysis]
+    
+    I --> J[Export Options]
+    J --> J1[PDF Download]
+    J --> J2[Share Link Generation]
+    J --> J3[Integration with CRM/Pipeline Tools]
+    
+    H2 --> C
+    H3 --> K[Saved Queries Dashboard]
+    
+    J1 --> L[Report Archive]
+    J2 --> L
+    J3 --> M[External System Integration]
+    
+    style A fill:#e3f2fd
+    style I fill:#f1f8e9
+    style J fill:#fff3e0
+```
+
+## Data Sources Integration
+
+**Primary Real-Time Sources:**
+- **DrugBank**: Local SQLite database (1,091 drug profiles)
+- **PubChem**: RESTful API for chemical structures and properties  
+- **ClinicalTrials.gov**: API for trial pipeline data
+- **Perplexity AI**: Web research and synthesis across medical literature
+
+**Planned Enterprise Integrations:**
+- **IQVIA Datasets**: Market size, CAGR trends, therapy competition
+- **USPTO & Patent Databases**: Patent landscape and Freedom-to-Operate analysis
+- **Elsevier Drug Information API**: Comprehensive drug products and pricing data
+- **RxNorm/RxNav**: Monthly updated global pharmaceutical statistics
+- **FDA Databases**: Regulatory approval history and adverse events (FAERS)
+
+**Cross-Referencing Methodology:**
+The system employs intelligent cross-validation where each agent's findings are verified against multiple sources. For example, when analyzing metformin repurposing:
+1. **Market Agent** retrieves diabetes market size from IQVIA
+2. **Patent Agent** searches USPTO for metformin-related filings  
+3. **Clinical Agent** identifies active metformin trials in new indications
+4. **Chemical Agent** analyzes molecular properties for mechanism validation
+5. **Synthesis Engine** correlates findings to identify viable repurposing opportunities
+
+This multi-angle approach ensures comprehensive coverage of market research, patent landscapes, import/export data metrics, and scientific validation - delivering unprecedented depth in pharmaceutical intelligence automation.

@@ -1,0 +1,21 @@
+# Large files
+*.db
+*.xml
+backend/drugbank.db
+backend/full_database.xml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+venv/
+env/
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# System
+.DS_Store

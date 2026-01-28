@@ -1,0 +1,108 @@
+Challenge I: Pharmaceu)cals
+About the business: A leading multinational generic pharmaceu8cal company, with signiﬁcant
+business in the US and a broad product porKolio, seeks to diversify beyond the highly compe88ve,
+low-margin generics market. The company aims to develop value-added, innova8ve products by
+repurposing approved molecules for new indica8ons, alterna8ve dosage forms, or diﬀerent pa8ent
+popula8ons—targe8ng unmet medical needs.
+Problem statement: Iden8fying such opportuni8es requires extensive literature reviews, oNen taking
+two to three months and involving mul8ple itera8ons to uncover viable product concepts. To
+accelerate this process, the company plans to adopt an Agen8c AI solu8on that integrates with
+various online sources and subscrip8on-based databases.
+This AI-driven tool will enable users to interac8vely explore poten8al innova8on cases, signiﬁcantly
+reducing research 8me and increasing throughput. By enhancing the speed and quality of early-stage
+product evalua8ons, the company aims to strengthen its pipeline with diﬀeren8ated oﬀerings that
+deliver greater clinical and commercial value.
+Goal: Teams must design an Agen8c AI solu8on where the Master Agent:
+• Can be linked to various regulatory websites, clinical trial websites, scien8ﬁc journals and paid
+databases (subscrip8ons provided by the client), along with any internal databases of the client
+• Features a user interface that allows users to input prompts for ﬁnding informa8on from the
+web, analyzing market data and summarize scien8ﬁc journals
+• Generates a summary report of the searches and save the report in an archival system
+Key deliverable: A 5 slider PPT showcasing the end-to-end journey from the ini8al prompt of ﬁnding
+a molecule, iden8fying its unmet needs, checking for ongoing clinical trials, exploring its probable
+use in other diseases, and determining if any patents have been ﬁled, leading to the development of
+an innova8ve product story.
+Agen)c AI roles
+1. Master Agent (conversa8on orchestrator)• Interprets user queries and breaks them into modular research tasks
+• Delegates tasks to domain-speciﬁc Worker Agents
+• Synthesizes responses from Worker Agents into coherent summaries with references
+• Responds with forma_ed text, tables, charts or PDF reports as needed
+2. Worker Agents
+a. IQVIA Insights Agent
+• Queries IQVIA datasets for sales trends, volume shiNs and therapy area dynamics
+• Outputs: Market size tables, CAGR trends, therapy-level compe88on summaries
+b. EXIM Trends Agent
+• Extracts export-import data for APIs/formula8ons across countries
+• Outputs: Trade volume charts, sourcing insights, import dependency tables
+c. Patent Landscape Agent
+• Searches USPTO and other IP databases for ac8ve patents, expiry 8melines and FTO ﬂags
+• Outputs: Patent status tables, compe88ve ﬁling heatmaps, PDF extracts of relevant patents
+d. Clinical Trials Agent
+• Fetches trial pipeline data from ClinicalTrials.gov or WHO ICTRP
+• Outputs: Tables of ac8ve trials, sponsor proﬁles, trial phase distribu8ons
+e. Internal Knowledge Agent
+• Retrieves and summarizes internal documents (e.g., MINS, strategy decks, ﬁeld insights)
+• Outputs: Key takeaways, compara8ve tables or downloadable brieﬁng PDFs
+f. Web Intelligence Agent
+• Performs real-8me web search for guidelines, scien8ﬁc publica8ons, news and pa8ent
+forums
+• Outputs: Hyperlinked summaries, quota8ons from credible sources, guideline extracts
+g. Report Generator Agent
+• Formats the synthesized response into a polished PDF or Excel report
+• Outputs: PDF summaries with charts/tables, downloadable links in-chat
+ClinicalTrials.gov
+Data and system assump)ons
+• Synthe8c queries: The team will simulate at least 10 strategic ques8ons that pharma planners
+might ask (e.g., “Which respiratory diseases show low compe88on but high pa8ent burden in
+India?”)
+Mock data sources:
+• IQVIA mock API: Returns market size, growth and compe8tor data per therapy area
+• EXIM mock server: Simulated export or import volumes of APIs or formula8ons
+• USPTO API clone: Mock API for patent ﬁlings, expiry 8melines and innova8on trends
+• Clinical trials API stub: Simulated access to ongoing trials and their sponsors
+• Internal documents repository: Synthe8c PDFs of past strategy decks and ﬁeld reports
+• Web search proxy: Simulated web results for real-8me signals and references
+• Report generator: Converts chatbot responses into a downloadable PDF summary
+• File upload (op8onal): Upload mock internal document PDFs to be summarized by the agent
+Agen8c AI Framework (CrewAI/LangGraph)1. Master Agent: Conversa8on orchestrator
+• Understands porKolio planning queries from the user
+• Decomposes ques8ons and allocates subtasks to worker agents
+• Gathers, summarizes and formats ﬁndings into cohesive responses
+2. Worker Agents
+Agent responsibili8es output type
+• IQVIA Insights Agent: Fetches market size, growth, compe8tor data (tables and graphs)
+• EXIM Trade Agent: Summarizes import-export trends by molecule (tables, bullet insights)
+• Patent Landscape Agent: Lists relevant patent ﬁlings, expiry and FTO risks (patent tables, risk
+ﬂags)
+• Clinical Trials Agent: Extracts trial pipeline informa8on by indica8on or MoA (trial summary
+tables)
+• Internal Insights Agent: Summarizes uploaded internal PDFs (key takeaways, PDF extracts)
+• Web Intelligence Agent: Performs mock web search for guidelines, RWE, news (text responses
+with links)
+• Report Generator Agent: Converts responses to PDF report (PDF download link in chat)
+Submission format: 5 slider PPT
+
+
+
+The above content describes the problem statement and what to submit, Go through the entire description
+
+Now go through all the work done so far, read the entire codebase and provide content to fill in the ppt, The titles of the each slide of the ppt are as follows;
+
+1) Problem statement you wish to address and why 
+(Provide detailed explanation)
+2) Describe your approach to solving the problem : (Describing Output Form Factor [Mobile App/Web App/Faceless Agent Execution/Chat Bot/Voice Bot Etc], Key User Group, User Journey.
+3) Planned solution design : (Diagram and Key Technology components planned for use)
+4) Potential Benefit from your proposed solution : (Describe in detail the kind of benefit can be planned through your solution, Explain key Matrix, Potential Return on Investment)
+
+Go through the entire content in the codebase which is a "in progress" work for the final submission but for the initial round, I only require the ppt to include information regarding how we will solve the problem statement
+
+Also give Mermaid JS code for (i) System Flow and (ii) User Flow after indexing the codebase
+
+So initially when users feeds the query the master agent analyzes the query & to cover the multiple angles around the query like if a query is about repurposing metaformalin it questions what is it, who are key players, whats the current stats of clinical trails , market size, opportunities of repurposing it, & how can we file patetents looking at current patents records... etc
+the backend/config/researchprompts.js has objectives,data sources & output expected we store this in global memory, further parallely it fetches the relevant drug data info from drugbank database that we have setup locally(its a different worker agent), also one more agent to get the import export data info, further to get the molecule structures we have pub chem search to fetch these images of molecules, also mention which data sources are we refering to to get these repurposing data, one more perplexity agent that gets the data & follows this cross referencing, mention this uniquely how it covers these angles of market research, patents, import export data metrics of molecules from Elsevier Drug Information API (The Elsevier Drug Information API delivers comprehensive drug products, package information, clinical data, and (with an appropriate license) data export functions, including pricing and supplier data also second source are RxNorm, RxNav all three have monthly updated global data or stats or import exports), in last we have pdf agent that converts this into an structured latex based pdf.
+
+
+
+
+
+
